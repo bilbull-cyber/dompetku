@@ -185,6 +185,7 @@ button{transition:transform .12s}
 #cfl{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.2rem}
 #cfl[aria-pressed="true"]{background:#f2c94c;color:#000}
 #pv{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--soft,#fff0f6);padding:16px}#pv[hidden]{display:none}#pv .pvc{max-width:640px;margin:0 auto;background:#fff;color:#43304a;border-radius:18px;padding:16px 18px;text-align:left;line-height:1.6}#pv h2{font-size:1.05rem;color:#c93f7f}.hero::after{cursor:pointer}
+html.punyafoto .hero::after{content:"";width:64px;height:64px;border-radius:50%;background:var(--foto) center/cover;border:3px solid #fff;transform:none}
 </style>
 </head>
 <body>
@@ -343,7 +344,7 @@ $("auth").addEventListener("click",async e=>{
 const id=e.target.id,er=$("au-e");
 if(id==="au-forgot"){authUI("forgot");return}
 if(id==="au-back"){authUI();return}
-if(id==="au-new"){if(e.target.dataset.s!=="1"){e.target.dataset.s="1";e.target.textContent="Tekan lagi: ganti akun, catatan tetap ada";return}U=null;try{LS.removeItem("dompetku-user");LS.removeItem("dompetku-keep");SS.removeItem("dompetku-in")}catch(x){}authUI();sapa();return}
+if(id==="au-new"){if(e.target.dataset.s!=="1"){e.target.dataset.s="1";e.target.textContent="Tekan lagi: ganti akun, catatan tetap ada";return}U=null;try{LS.removeItem("dompetku-user");LS.removeItem("dompetku-keep");LS.removeItem("dompetku-avatar");SS.removeItem("dompetku-in")}catch(x){}pasangFoto();authUI();sapa();return}
 if(id==="au-reset"){const p=$("au-np").value,er=$("au-e");
 if(p.length<4){er.textContent="Password minimal 4 karakter.";return}
 if(p!==$("au-np2").value){er.textContent="Password tidak sama.";return}
@@ -491,7 +492,7 @@ const c=t.closest("[data-c]");if(c){f.c=c.dataset.c;cats();return}
 if(t.id==="sv"){const a=num($("amt").value);if(!a){$("amt").focus();return}
 const k=Number($("acs").value),k2=Number($("ac2").value),nm=i=>(S.acc.find(a=>a.id===i)||{}).n;
 if(f.t==="tf"&&k===k2){toast("Pilih akun asal dan tujuan yang berbeda");return}
-S.tx.push({id:Date.now(),t:f.t,a,c:f.c,k,k2:f.t==="tf"?k2:0,n:$("nt").value.trim()||(f.t==="tf"?nm(k)+" → "+nm(k2):""),d:$("dt").value||today()});const lt=S.tx[S.tx.length-1],rv=$("rp").value;if(pendFoto&&f.t!=="tf"){lt.p=1;fotoPut(lt.id,pendFoto)}pendFoto=null;if(rv&&f.t!=="tf"){const rc={id:Date.now()+1,t:lt.t,a:lt.a,c:lt.c,k:lt.k,n:lt.n,f:rv,day:Number(lt.d.slice(8)),next:lt.d};rc.next=adv(rc);S.rec.push(rc);runRec()}save();m=lt.d.slice(0,7);$("sheet").hidden=true;tab="cat";render();toast("Tersimpan")}
+S.tx.push({id:Date.now(),t:f.t,a,c:f.c,k,k2:f.t==="tf"?k2:0,n:$("nt").value.trim()||(f.t==="tf"?nm(k)+" → "+nm(k2):""),d:$("dt").value||today()});const lt=S.tx[S.tx.length-1],rv=$("rp").value;if(pendFoto&&f.t!=="tf"){lt.p=1;fotoPut(lt.id,pendFoto)}pendFoto=null;if(rv&&f.t!=="tf"){const rc={id:Date.now()+1,t:lt.t,a:lt.a,c:lt.c,k:lt.k,n:lt.n,f:rv,day:Number(lt.d.slice(8)),next:lt.d};rc.next=adv(rc);S.rec.push(rc);runRec()}save();m=lt.d.slice(0,7);$("sheet").hidden=true;tab="cat";render();toast("Tersimpan");if(f.t==="in"){berhenti();ucap("Hatur nuhun, Akang Teteh","haturnuhun")}}
 });
 $("sheet").addEventListener("input",e=>{if(e.target.id==="amt"&&!(CUR[B().cur]||CUR.IDR)[1]){const v=num(e.target.value);e.target.value=v?v.toLocaleString("id-ID"):""}});
 function shrink(fl){return createImageBitmap(fl).then(b=>{const k=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,"image/jpeg",.82))})}
@@ -624,7 +625,7 @@ setInterval(cekHari,30000);document.addEventListener("visibilitychange",()=>{if(
 if(!U||!logged())authUI();else showSplash();
 </script>
 <script>function isiKontak(){let n="";try{n=(JSON.parse(localStorage.getItem("dompetku-user"))||{}).n||""}catch(e){}document.querySelectorAll("[data-nm]").forEach(x=>x.textContent=n||"(belum ada akun)")}isiKontak();</script>
-<script>document.addEventListener("click",e=>{const p=document.getElementById("pv"),t=e.target;if(t.closest("[data-pvx]")){p.hidden=true;return}let o=!!t.closest("[data-pv]");const h=t.closest(".hero");if(h){const r=h.getBoundingClientRect();o=o||(e.clientX>r.right-70&&e.clientY<r.top+70)}if(o){isiKontak();p.hidden=false;p.scrollTop=0}});</script>
+<script>document.addEventListener("click",e=>{const p=document.getElementById("pv"),t=e.target;if(t.closest("[data-pvx]")){p.hidden=true;return}let o=!!t.closest("[data-pv]");const h=t.closest(".hero");if(h&&!o){const r=h.getBoundingClientRect();if(e.clientX>r.right-80&&e.clientY<r.top+80){pilihFoto();return}}if(o){isiKontak();p.hidden=false;p.scrollTop=0}});</script>
 <script>
 let ucapan;
 function tts(teks,coba){if(!("speechSynthesis" in window))return;const sy=speechSynthesis,v=sy.getVoices();
@@ -662,6 +663,13 @@ for(const x of L){const b=await fotoGet(x.id);h+=`<hr><h3>${esc(x.n||x.c)}</h3><
 if(b){const u=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});h+=`<img src="${u}" style="max-width:100%">`}}
 const u=URL.createObjectURL(new Blob([h],{type:"text/html"})),l=document.createElement("a");l.href=u;l.download="arsip-struk-dompetku.html";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-arsip]"))bukaArsip();else if(t.closest("[data-atutup]"))tutupArsip();else if(t.closest("[data-aunduh]"))unduhArsip();else if(t.dataset&&t.dataset.aid)fotoLihat(Number(t.dataset.aid))});
+</script>
+<script>
+function pasangFoto(){let u="";try{u=localStorage.getItem("dompetku-avatar")||""}catch(e){}const r=document.documentElement;r.classList.toggle("punyafoto",!!u);if(u)r.style.setProperty("--foto",`url("${u}")`);else r.style.removeProperty("--foto")}
+function pilihFoto(){const i=document.createElement("input");i.type="file";i.accept="image/*";i.id="pilih-foto";i.hidden=true;document.getElementById("pilih-foto")?.remove();document.body.appendChild(i);
+i.onchange=async()=>{const fl=i.files[0];i.remove();if(!fl)return;try{const b=await createImageBitmap(fl),m=Math.min(b.width,b.height),c=document.createElement("canvas");c.width=c.height=240;c.getContext("2d").drawImage(b,(b.width-m)/2,(b.height-m)/2,m,m,0,0,240,240);localStorage.setItem("dompetku-avatar",c.toDataURL("image/jpeg",.85));pasangFoto();toast("Foto diganti")}catch(e){toast("Foto tidak bisa dipakai. Coba foto lain.")}};
+i.click()}
+pasangFoto();
 </script>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")}catch(e){}</script>
 </body>
